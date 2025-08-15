@@ -1,0 +1,51 @@
+name: df_cheetah
+env_name: Cheetah
+
+config:
+  _target_: dgym.envs.Cheetah
+  render: ${general.render}
+  device: ${general.device}
+  num_envs: 1024
+  seed: ${general.seed}
+  episode_length: 1024
+  no_grad: ??? # decided based on algorithm
+  stochastic_init: True
+  MM_caching_frequency: 16
+  early_termination: True
+  nan_state_fix: True
+  ltl: ${general.ltl}
+
+
+shac:
+  actor_lr: 2e-3
+  critic_lr: 2e-3
+  max_epochs: 250000
+  betas: [0.7, 0.95]
+  actor_mlp:
+    units: [128, 64, 32]
+  critic_mlp:
+    units: [64, 64]
+
+ppo:
+  actor_mlp:
+    units: [64, 64]
+  max_epochs: 80000
+  minibatch_size: 2048
+  save_interval: 100
+  save_best_after: 50
+  num_actors: 1024
+  steps_num: 240
+
+
+sac:
+  max_epochs: 100000
+  batch_size: 2048
+  num_actors: 64
+  save_frequency: 500
+  save_best_after: 500
+  actor_critic_mlp:
+    units: [128, 64, 32]
+
+svg:
+  num_train_steps: 100000000
+  replay_buffer_capacity: 1000000

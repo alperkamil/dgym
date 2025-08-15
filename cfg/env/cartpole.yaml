@@ -1,0 +1,54 @@
+name: df_cartpole
+env_name: CartPole
+
+config:
+  _target_: dgym.envs.CartPole
+  render: ${general.render}
+  device: ${general.device}
+  num_envs: 1024
+  episode_length: 1024
+  no_grad: ??? # decided based on algorithm
+  stochastic_init: True
+  MM_caching_frequency: 4
+  nan_state_fix: True
+  ltl: ${general.ltl}
+
+shac:
+  actor_lr: 1e-3
+  critic_lr: 1e-2
+  max_epochs: 250000
+  save_interval: 100
+  steps_num: 32
+  betas: [0.7, 0.95]
+  actor_mlp:
+    units: [64, 64]
+  critic_mlp:
+    units: [64, 64]
+  target_critic_alpha: 0.2
+
+shac2:
+  critic_lr: 1e-3
+
+ppo:
+  actor_mlp:
+    units: [64, 64]
+  max_epochs: 80000
+  minibatch_size: 2048
+  save_interval: 100
+  save_best_after: 50
+  num_actors: 1024
+  steps_num: 240
+
+sac:
+  max_epochs: 100000
+  batch_size: 2048
+  num_actors: 64
+  save_frequency: 500
+  save_best_after: 500
+  actor_critic_mlp:
+    units: [128, 64, 32]
+
+
+svg:
+  num_train_steps: 600000000
+  replay_buffer_capacity: 1000000
